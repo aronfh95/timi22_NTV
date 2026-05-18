@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Post } from "../types";
-
+import Card from "../components/Card/Card";
+import "../index.css";
+import { Link } from "react-router-dom";
 export default function PostsPage() {
   /// Margir póstar á einni síðu
   const [posts, setPosts] = useState<Post[] | []>([]);
@@ -41,12 +43,22 @@ export default function PostsPage() {
         </div>
       )}
       {!error && !isLoading && (
-        <div>
+        <div className="cardGrid">
           {posts.map((post) => (
-            <div>{post.id}</div>
+            <Link className="linkCard" to={`/posts/${post.id}`}>
+              <Card title={post.title} text={post.body} />
+            </Link>
           ))}
         </div>
       )}
+      <div>
+        <button disabled={page === 1} onClick={() => setPage(page - 1)}>
+          Back
+        </button>
+        <button disabled={posts.length < 6} onClick={() => setPage(page + 1)}>
+          Next
+        </button>
+      </div>
     </div>
   );
 }

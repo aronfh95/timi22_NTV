@@ -1,4 +1,5 @@
-styles.css fyrir header .header {
+/*styles.css fyrir header */
+.header {
   display: flex;
   padding: 16px;
   flex-direction: row;
